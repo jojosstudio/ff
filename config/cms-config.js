@@ -176,7 +176,7 @@ const cmsConfig = {
         // Startseite: Die Hauptseite der Webseite
         index: {
             name: "Startseite",
-            url: "/ff/index",
+            url: "index.html",
             elements: [
                 // Hero-Bereich am Anfang der Startseite
                 {
@@ -243,7 +243,7 @@ const cmsConfig = {
         // Jugendfeuerwehr-Seite
         jugend: {
             name: "Jugendfeuerwehr",
-            url: "/ff/jugend",
+            url: "jugend.html",
             elements: [
                 {
                     type: "hero",
@@ -296,7 +296,7 @@ const cmsConfig = {
         // Kontakt-Seite
         kontakt: {
             name: "Kontakt",
-            url: "/ff/kontakt",
+            url: "kontakt.html",
             elements: [
                 {
                     type: "hero",
@@ -347,7 +347,7 @@ const cmsConfig = {
         // Fahrzeug-Seite
         auto: {
             name: "Fahrzeuge",
-            url: "/ff/auto",
+            url: "auto.html",
             elements: [
                 {
                     type: "hero",
@@ -409,11 +409,11 @@ const cmsConfig = {
     // ============================================================================
     footer: {
         links: [
-            { name: "Startseite", url: "/ff/index" },
-            { name: "Blog", url: "/ff/blog" },
-            { name: "Jugendfeuerwehr", url: "/ff/jugend" },
-            { name: "Kontakt", url: "/ff/kontakt" },
-            { name: "Rechtliches", url: "/ff/recht" }
+            { name: "Startseite", url: "index.html" },
+            { name: "Blog", url: "blog.html" },
+            { name: "Jugendfeuerwehr", url: "jugend.html" },
+            { name: "Kontakt", url: "kontakt.html" },
+            { name: "Rechtliches", url: "recht.html" }
         ],
         copyright: "© 2026 Freiwillige Feuerwehr Löschzug 19 Gelsenkirchen. Alle Rechte vorbehalten."
     }

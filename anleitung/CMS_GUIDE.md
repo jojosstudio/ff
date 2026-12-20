@@ -28,7 +28,7 @@ const cmsConfig = {
     pages: {
         index: {
             name: "Startseite",
-            url: "/ff/index",
+            url: "index.html",
             elements: [
                 {
                     type: "hero",
@@ -58,12 +58,12 @@ Suchen Sie die Seite, die Sie ändern möchten, im `pages`-Abschnitt:
 pages: {
     index: {
         name: "Startseite",
-        url: "/ff/index",
+        url: "index.html",
         elements: [...]
     },
     jugend: {
         name: "Jugendfeuerwehr",
-        url: "/ff/jugend",
+        url: "jugend.html",
         elements: [...]
     }
 }
@@ -299,7 +299,7 @@ pages: {
     // Neue Seite:
     neueSeite: {
         name: "Neue Seite",
-        url: "/ff/neue-seite",
+        url: "neue-seite.html",
         elements: [
             {
                 type: "hero",
@@ -354,11 +354,11 @@ Der Footer wird global in `cms-config.js` konfiguriert:
 ```javascript
 footer: {
     links: [
-        { name: "Startseite", url: "/ff/index" },
-        { name: "Blog", url: "/ff/blog" },
-        { name: "Jugendfeuerwehr", url: "/ff/jugend" },
-        { name: "Kontakt", url: "/ff/kontakt" },
-        { name: "Rechtliches", url: "/ff/recht" }
+        { name: "Startseite", url: "index.html" },
+        { name: "Blog", url: "blog.html" },
+        { name: "Jugendfeuerwehr", url: "jugend.html" },
+        { name: "Kontakt", url: "kontakt.html" },
+        { name: "Rechtliches", url: "recht.html" }
     ],
     copyright: "© 2026 Freiwillige Feuerwehr Löschzug 19 Gelsenkirchen. Alle Rechte vorbehalten."
 }

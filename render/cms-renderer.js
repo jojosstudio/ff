@@ -22,7 +22,7 @@ class CMSRenderer {
     // Erkennt die aktuelle Seite basierend auf der URL
     detectCurrentPage() {
         const path = window.location.pathname; // Pfad der aktuellen URL
-        if (path.includes('index') || path === '/ff/') return 'index';
+        if (path.includes('index') || path === '/' || path.endsWith('/')) return 'index';
         if (path.includes('jugend')) return 'jugend';
         if (path.includes('kontakt')) return 'kontakt';
         if (path.includes('auto')) return 'auto';
@@ -77,7 +77,8 @@ class CMSRenderer {
     renderFooter() {
         if (!this.config || !this.config.footer) return; // Abbrechen wenn keine Konfiguration
 
-        const footerLinks = document.querySelector('.footer-links ul'); // Container für Links
+        // Nur die Quick-Links-Liste ersetzen (die mit Links), nicht die Kontaktliste
+        const footerLinks = Array.from(document.querySelectorAll('.footer-links ul')).find(ul => ul.querySelector('a'));
         if (footerLinks) {
             footerLinks.innerHTML = this.config.footer.links.map(link => 
                 `<li><a href="${link.url}">${link.name}</a></li>` // HTML für jeden Link

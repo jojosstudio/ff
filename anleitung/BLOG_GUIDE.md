@@ -164,7 +164,7 @@ Fügen Sie die YouTube Embed-URL hinzu:
 ```javascript
 {
   "id": 7,
-  "video": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+  "video": "https://www.youtube.com/embed/VIDEO_ID",
   ...
 }
 ```

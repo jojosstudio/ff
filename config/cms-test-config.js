@@ -65,7 +65,7 @@ const cmsTestConfig = {
     pages: {
         test: {
             name: "Testseite",
-            url: "/ff/cms-test",
+            url: "cms-test.html",
             elements: [
                 {
                     type: "hero",

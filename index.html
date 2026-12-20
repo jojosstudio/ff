@@ -1,6 +1,6 @@
 <!--
 =============================================================================
-FREIWILLIGE FEUERWEHR LÖSCHZUG 19 GEISENKIRCHEN - STARTSEITE
+FREIWILLIGE FEUERWEHR LÖSCHZUG 19 GELSENKIRCHEN - STARTSEITE
 ===============================================================================
 Diese Datei ist die Hauptseite (Startseite) der Feuerwehr-Webseite.
 Hier finden Besucher eine Übersicht über den Löschzug, Statistiken und
@@ -1472,7 +1472,7 @@ Für Anpassungen:
             <div class="header-content">
                 <div class="logo">
                     <div class="logo-container">
-                        <a href="/ff/index" class="logo-link">
+                        <a href="index.html" class="logo-link">
                             <img src="logos/logot.png" alt="Freiwillige Feuerwehr Löschzug 19 Gelsenkirchen" class="logo-image">
                         </a>
                     </div>
@@ -1485,11 +1485,11 @@ Für Anpassungen:
                 
                 <nav>
                     <ul>
-                        <li><a href="/ff/index" class="active">Start</a></li>
-                        <li><a href="/ff/jugend">Jugendfeuerwehr</a></li>
-                        <li><a href="/ff/auto">Fahrzeuge</a></li>
-                        <li><a href="/ff/blog">Blog</a></li>
-                        <li><a href="/ff/kontakt">Kontakt</a></li>
+                        <li><a href="index.html" class="active">Start</a></li>
+                        <li><a href="jugend.html">Jugendfeuerwehr</a></li>
+                        <li><a href="auto.html">Fahrzeuge</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="kontakt.html">Kontakt</a></li>
                     </ul>
                 </nav>
                 
@@ -1501,6 +1501,28 @@ Für Anpassungen:
 
     <!-- CMS Main Content Container -->
     <div id="cms-main-content"></div>
+
+
+    <!-- Mitgliedschaft / Anmeldung -->
+    <section class="membership" id="membership">
+        <div class="container">
+            <div class="membership-content">
+                <div class="membership-text">
+                    <h3>Mitglied werden</h3>
+                    <p>Interesse an der aktiven Mitgliedschaft im Löschzug 19? Schreib uns kurz – das Formular öffnet dein E-Mail-Programm mit einer vorbereiteten Nachricht an die Zugführung (kein Versand über diese Website).</p>
+                </div>
+                <form class="membership-form" id="membershipForm">
+                    <p><label for="membership-name">Name *</label><br>
+                    <input type="text" id="membership-name" name="name" required></p>
+                    <p><label for="membership-email">E-Mail *</label><br>
+                    <input type="email" id="membership-email" name="email" required></p>
+                    <p><label for="membership-message">Nachricht</label><br>
+                    <textarea id="membership-message" name="message" rows="4"></textarea></p>
+                    <button type="submit">Per E-Mail anfragen</button>
+                </form>
+            </div>
+        </div>
+    </section>
 
     <footer id="contact">
         <div class="container">
@@ -1514,9 +1536,9 @@ Für Anpassungen:
                     <h3>Kontakt</h3>
                     <div class="footer-links">
                         <ul>
-                            <li><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Feuerwehrhaus Heßler, Gelsenkirchen</li>
-                            <li><i class="fas fa-phone" style="margin-right: 10px;"></i> 0209 12345-19</li>
-                            <li><i class="fas fa-envelope" style="margin-right: 10px;"></i> lz19@feuerwehr-ge.de</li>
+                            <li><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> An der Landwehr 5, 45883 Gelsenkirchen</li>
+                            <li><i class="fas fa-phone" style="margin-right: 10px;"></i> 0209 1704-346</li>
+                            <li><i class="fas fa-envelope" style="margin-right: 10px;"></i> fflz19zugfuehrer@gelsenkirchen.de</li>
                         </ul>
                     </div>
                 </div>
@@ -1525,11 +1547,11 @@ Für Anpassungen:
                     <h3>Quick Links</h3>
                     <div class="footer-links">
                         <ul>
-                            <li><a href="/ff/index">Startseite</a></li>
-                            <li><a href="/ff/blog">Blog</a></li>
-                            <li><a href="/ff/jugend">Jugendfeuerwehr</a></li>
-                            <li><a href="/ff/auto">Fahrzeuge</a></li>
-                            <li><a href="/ff/recht">Impressum</a></li>
+                            <li><a href="index.html">Startseite</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="jugend.html">Jugendfeuerwehr</a></li>
+                            <li><a href="auto.html">Fahrzeuge</a></li>
+                            <li><a href="recht.html">Impressum</a></li>
                         </ul>
                     </div>
                     
@@ -1618,12 +1640,19 @@ Für Anpassungen:
             });
         });
         
-        // Formular-Handling
-        document.getElementById('membershipForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('Vielen Dank für Ihr Interesse! Wir werden uns in Kürze bei Ihnen melden, um weitere Details zu besprechen.');
-            this.reset();
-        });
+        // Formular-Handling: ehrlicher Mailto-Fallback, kein Fake-Versand
+        const membershipForm = document.getElementById('membershipForm');
+        if (membershipForm) {
+            membershipForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('membership-name').value.trim();
+                const mail = document.getElementById('membership-email').value.trim();
+                const msg = document.getElementById('membership-message').value.trim();
+                const subject = encodeURIComponent('Mitgliedschaft Löschzug 19 – Anfrage von ' + name);
+                const body = encodeURIComponent('Name: ' + name + '\nE-Mail: ' + mail + '\n\n' + msg);
+                window.location.href = 'mailto:fflz19zugfuehrer@gelsenkirchen.de?subject=' + subject + '&body=' + body;
+            });
+        }
     </script>
 </body>
 </html>

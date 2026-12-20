@@ -1,6 +1,6 @@
 <!--
 =============================================================================
-JUGENDFEUERWEHR LÖSCHZUG 19 GEISENKIRCHEN
+JUGENDFEUERWEHR LÖSCHZUG 19 GELSENKIRCHEN
 ===============================================================================
 Diese Datei ist die Jugendfeuerwehr-Seite der Feuerwehr-Webseite.
 Hier finden Kinder und Jugendliche (10-17 Jahre) Informationen über
@@ -1701,7 +1701,7 @@ Für Anpassungen:
             <div class="header-content">
                 <div class="logo">
                     <div class="logo-container">
-                        <a href="/ff/index" class="logo-link">
+                        <a href="index.html" class="logo-link">
                             <img src="logos/logot.png" alt="Freiwillige Feuerwehr Löschzug 19 Gelsenkirchen" class="logo-image">
                         </a>
                     </div>
@@ -1714,11 +1714,11 @@ Für Anpassungen:
                 
                 <nav>
                     <ul>
-                        <li><a href="/ff/index">Start</a></li>
-                        <li><a href="/ff/jugend" class="active">Jugendfeuerwehr</a></li>
-                        <li><a href="/ff/auto">Fahrzeuge</a></li>
-                        <li><a href="/ff/blog">Blog</a></li>
-                        <li><a href="/ff/kontakt">Kontakt</a></li>
+                        <li><a href="index.html">Start</a></li>
+                        <li><a href="jugend.html" class="active">Jugendfeuerwehr</a></li>
+                        <li><a href="auto.html">Fahrzeuge</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="kontakt.html">Kontakt</a></li>
                     </ul>
                 </nav>
                 
@@ -1730,6 +1730,26 @@ Für Anpassungen:
 
     <!-- CMS Main Content Container -->
     <div id="cms-main-content"></div>
+
+
+    <!-- Jugend-Anmeldung -->
+    <section id="anmeldung">
+        <div class="container">
+            <h2>Bei der Jugendfeuerwehr mitmachen</h2>
+            <p>Für Jugendliche von 10 bis 17 Jahren. Das Formular öffnet das E-Mail-Programm mit einer vorbereiteten Nachricht an die Zugführung – es wird nichts über diese Website versendet oder gespeichert.</p>
+            <form id="youthRegistrationForm">
+                <p><label for="youth-name">Name *</label><br>
+                <input type="text" id="youth-name" name="name" required></p>
+                <p><label for="youth-birthdate">Geburtsdatum *</label><br>
+                <input type="date" id="youth-birthdate" name="birthdate" required></p>
+                <p><label for="youth-email">E-Mail (Eltern) *</label><br>
+                <input type="email" id="youth-email" name="email" required></p>
+                <p><label for="youth-message">Nachricht</label><br>
+                <textarea id="youth-message" name="message" rows="4"></textarea></p>
+                <button type="submit">Per E-Mail anfragen</button>
+            </form>
+        </div>
+    </section>
 
     <!-- Footer -->
     <footer>
@@ -1745,10 +1765,10 @@ Für Anpassungen:
                     <h3>Kontakt & Übungszeiten</h3>
                     <div class="footer-links">
                         <ul>
-                            <li><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Feuerwehrhaus Heßler, Gelsenkirchen</li>
+                            <li><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> An der Landwehr 5, 45883 Gelsenkirchen</li>
                             <li><i class="fas fa-clock" style="margin-right: 10px;"></i> Jeden Montag, 17:30-19:30 Uhr</li>
-                            <li><i class="fas fa-phone" style="margin-right: 10px;"></i> 0209 12345-19 (Jugendwart)</li>
-                            <li><i class="fas fa-envelope" style="margin-right: 10px;"></i> jugend@ff-lz19-ge.de</li>
+                            <li><i class="fas fa-phone" style="margin-right: 10px;"></i> 0209 1704-346</li>
+                            <li><i class="fas fa-envelope" style="margin-right: 10px;"></i> fflz19zugfuehrer@gelsenkirchen.de</li>
                         </ul>
                     </div>
                 </div>
@@ -1757,12 +1777,12 @@ Für Anpassungen:
                     <h3>Quick Links</h3>
                     <div class="footer-links">
                         <ul>
-                            <li><a href="/ff/index">Startseite</a></li>
-                            <li><a href="/ff/blog">Blog</a></li>
-                            <li><a href="/ff/jugend">Jugendfeuerwehr</a></li>
-                            <li><a href="/ff/auto">Fahrzeuge</a></li>
-                            <li><a href="/ff/kontakt">Kontakt</a></li>
-                            <li><a href="/ff/recht">Impressum</a></li>
+                            <li><a href="index.html">Startseite</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="jugend.html">Jugendfeuerwehr</a></li>
+                            <li><a href="auto.html">Fahrzeuge</a></li>
+                            <li><a href="kontakt.html">Kontakt</a></li>
+                            <li><a href="recht.html">Impressum</a></li>
                         </ul>
                     </div>
                     
@@ -1854,38 +1874,20 @@ Für Anpassungen:
         window.addEventListener('scroll', animateOnScroll);
         animateOnScroll(); // Initial beim Laden der Seite ausführen
         
-        // Form submission mit Feedback
-        document.getElementById('youthRegistrationForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Einfache Animation für den Submit-Button
-            const submitButton = this.querySelector('button[type="submit"]');
-            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Wird gesendet...';
-            submitButton.style.opacity = '0.8';
-            submitButton.disabled = true;
-            
-            // Simulierte Verzögerung für eine "Übertragung"
-            setTimeout(() => {
-                // Erfolgsmeldung anzeigen
-                const form = this;
-                const formHeight = form.offsetHeight;
-                form.style.height = formHeight + 'px';
-                form.innerHTML = `
-                    <div style="text-align: center; padding: 40px 20px;">
-                        <i class="fas fa-check-circle" style="font-size: 4rem; color: #4ECDC4; margin-bottom: 20px;"></i>
-                        <h3 style="color: #333; margin-bottom: 15px;">Vielen Dank für dein Interesse!</h3>
-                        <p style="color: #666; margin-bottom: 20px;">Wir werden uns in Kürze bei dir bzw. deinen Eltern melden, um weitere Details zu besprechen.</p>
-                        <p style="color: #666;">Du kannst diese Seite jetzt schließen oder weiter stöbern.</p>
-                    </div>
-                `;
-                
-                // Scroll zum Anfang des Formulars
-                window.scrollTo({
-                    top: form.offsetTop - 100,
-                    behavior: 'smooth'
-                });
-            }, 1500);
-        });
+        // Form submission: ehrlicher Mailto-Fallback, kein Fake-Versand
+        const youthForm = document.getElementById('youthRegistrationForm');
+        if (youthForm) {
+            youthForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('youth-name').value.trim();
+                const birth = document.getElementById('youth-birthdate').value;
+                const mail = document.getElementById('youth-email').value.trim();
+                const msg = document.getElementById('youth-message').value.trim();
+                const subject = encodeURIComponent('Jugendfeuerwehr Löschzug 19 – Anfrage für ' + name);
+                const body = encodeURIComponent('Name: ' + name + '\nGeburtsdatum: ' + birth + '\nE-Mail (Eltern): ' + mail + '\n\n' + msg);
+                window.location.href = 'mailto:fflz19zugfuehrer@gelsenkirchen.de?subject=' + subject + '&body=' + body;
+            });
+        }
         
         // Set minimum date for birthdate (10 years ago) and maximum (17 years ago)
         const birthdateInput = document.getElementById('youth-birthdate');
@@ -1893,8 +1895,8 @@ Für Anpassungen:
         const minDate = new Date(today.getFullYear() - 17, today.getMonth(), today.getDate());
         const maxDate = new Date(today.getFullYear() - 10, today.getMonth(), today.getDate());
         
-        birthdateInput.min = minDate.toISOString().split('T')[0];
-        birthdateInput.max = maxDate.toISOString().split('T')[0];
+        if (birthdateInput) birthdateInput.min = minDate.toISOString().split('T')[0];
+        if (birthdateInput) birthdateInput.max = maxDate.toISOString().split('T')[0];
         
         // Hover-Effekte für Touchgeräte
         if ('ontouchstart' in window) {
